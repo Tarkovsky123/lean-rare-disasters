@@ -1,0 +1,84 @@
+# Rare disasters and the equity premium
+
+[![Lean CI](https://github.com/Tarkovsky123/lean-rare-disasters/actions/workflows/lean.yml/badge.svg)](https://github.com/Tarkovsky123/lean-rare-disasters/actions/workflows/lean.yml)
+[![Lean 4](https://img.shields.io/badge/Lean-4.37.0--rc2-36566D)](lean-toolchain)
+[![License](https://img.shields.io/badge/license-Apache--2.0-476958)](LICENSE)
+
+**How large can the Sharpe ratio be when consumption growth is almost constant?**
+This Lean 4 project gives two answers under the same CRRA pricing rule
+$m = \beta \exp(-\gamma X)$, where $X$ is log consumption growth.
+
+* **Gaussian growth.** An absolute Sharpe ratio of at least 0.4 and log growth
+  volatility of at most 2% imply $\lvert\gamma\rvert > 19$ for positive volatility.
+* **Two states.** Fix any $\beta,\gamma>0$. A single risky payoff taking the values
+  0 and 2 can have an arbitrarily large **positive** Sharpe ratio while both the
+  disaster probability and the standard deviation of $X$ become arbitrarily small.
+  The risk-free gross return stays at one.
+
+The [main theorem](AssetPricing/Thresholds.lean) constructs the second economy
+for every pair of positive thresholds. The [proof guide](PROOFS.md) gives
+the construction, its assumptions and the link to the Gaussian benchmark.
+
+## The construction
+
+Choose $t>1$. Both states cost one half per unit of state-contingent payoff.
+The disaster becomes less likely as $t$ rises, so the pricing kernel in that
+state must rise to keep its price fixed.
+
+| State | Probability | Gross risky return | Pricing kernel |
+|---|---:|---:|---:|
+| Normal | $t^4/(1+t^4)$ | 2 | $(1+t^4)/(2t^4)$ |
+| Disaster | $1/(1+t^4)$ | 0 | $(1+t^4)/2$ |
+
+Set $X=-\log(m/\beta)/\gamma$. The proof verifies $E[m]=E[mR]=1$ and derives
+
+$$
+\sigma(X)=\frac{4t^2\log t}{\gamma(1+t^4)},\qquad
+\frac{E[R]-1}{\sigma(R)}=\frac{t^4-1}{2t^2}=\frac{\sigma(m)}{E[m]}.
+$$
+
+The payoff attains the Hansen–Jagannathan bound. The construction allows the
+severity of the disaster to grow. It places no fixed lower bound on consumption
+growth and makes no claim about the existence of a market-clearing equilibrium.
+
+## What Lean checks
+
+| Result | Entry point |
+|---|---|
+| Arbitrary thresholds, both prices, strict violation of the Gaussian bound and equality in the SDF bound | [`RareDisaster.exists_rare_disaster`](AssetPricing/Thresholds.lean) |
+| A separate example with risk aversion 5, disaster probability $1/2501$ and absolute Sharpe ratio $1550/2532$ | [`Disaster.disaster_counterexample`, `Disaster.sharpe_eq`, `Disaster.not_gaussian`](AssetPricing/Disaster.lean) |
+| The Gaussian lower bound and the strict numerical certificate $\lvert\gamma\rvert>19$ | [`gamma_lower_bound`, `equity_premium_puzzle`](AssetPricing/EquityPremium.lean) |
+| CRRA discount-factor moments from Mathlib's Gaussian moment-generating function | [`lognormal_sdf_vol_ratio`](AssetPricing/Lognormal.lean) |
+
+All names are relative to `AssetPricing`. The [two-state family](AssetPricing/Thresholds.lean)
+imports only Mathlib and can be read independently.
+
+## Reproduce the checks
+
+With [elan](https://github.com/leanprover/elan) and Git installed, run these
+commands from the repository root in Bash. The first command downloads the
+cache for the [pinned dependencies](lake-manifest.json).
+
+```bash
+lake exe cache get
+lake build
+bash scripts/check_sources.sh
+lake env lean scripts/check_axioms.lean
+```
+
+The [source check](scripts/check_sources.sh) scans the root and all submodules.
+The [axiom audit](scripts/check_axioms.lean) checks that every source module
+is imported, inspects the transitive dependencies of all project declarations
+and prints the axioms of the named results. It allows only `propext`,
+`Classical.choice` and `Quot.sound`.
+
+## Context
+
+This repository formalizes a comparison between a Gaussian benchmark and
+explicit two-state economies. The economic ideas have a long history, including
+[Mehra and Prescott on the equity premium](https://doi.org/10.1016/0304-3932%2885%2990061-3),
+[Hansen and Jagannathan on pricing kernels](https://doi.org/10.1086/261749)
+and [Barro on rare events](https://www.nber.org/papers/w11310).
+See [related Lean work](PROOFS.md#related-formalizations) for other treatments.
+
+[Apache License 2.0](LICENSE)
