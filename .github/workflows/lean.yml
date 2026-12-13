@@ -25,3 +25,7 @@ jobs:
         run: lake env lean scripts/check_axioms.lean
       - name: Test both signs of the SVIX gap and its annualization
         run: lake env lean scripts/check_svix.lean
+      - name: Check irregular strike grids and tail prices
+        run: lake env lean scripts/check_grid.lean
+      - name: Check attainable Sharpe ratios and boundary cases
+        run: lake env lean scripts/check_floor.lean

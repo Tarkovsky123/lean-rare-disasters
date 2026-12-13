@@ -89,7 +89,7 @@ If this $X$ had any Gaussian law, its variance would fix the variance parameter.
 
 ## Related formalizations
 
-- [MathFin](https://formal-applied-math.github.io/formal-mathfin/m/MathFin.Choice.Portfolio.StochasticDiscountFactor.html) proves a general Hansen–Jagannathan bound. Here the Gaussian benchmark uses the centered inner product directly, and the two-state construction proves equality by explicit integration.
+- [MathFin](https://formal-applied-math.github.io/formal-mathfin/m/MathFin.Choice.Portfolio.StochasticDiscountFactor.html) proves a general Hansen–Jagannathan bound. The Gaussian and [consumption-floor results](FLOOR.md) share a [centered inner product argument](AssetPricing/HansenJagannathan.lean). The two-state construction proves equality by explicit integration.
 - [EconLean](https://github.com/geometrikz/econlib/blob/main/EconLean/Macro/Consumption/EquityPremiumPuzzle.lean) studies the equity premium and risk-free rate puzzles with log returns affine in a Gaussian shock.
 - [LeanEconomics](https://github.com/LeanEconomics/DynamicProgramming/blob/main/LjungqvistSargent/AssetPricingEmpirics/LSAssetPricingEmpirics/EquityPremium.lean) formalizes joint lognormal calculations from the asset pricing chapter of Ljungqvist and Sargent.
 

@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-476958)](LICENSE)
 
 **How large can the Sharpe ratio be when consumption growth is almost constant?**
-This Lean 4 project gives two answers under the same CRRA pricing rule
+This Lean 4 project compares three settings under the same CRRA pricing rule
 $m = \beta \exp(-\gamma X)$, where $X$ is log consumption growth.
 
 * **Gaussian growth.** An absolute Sharpe ratio of at least 0.4 and log growth
@@ -14,6 +14,10 @@ $m = \beta \exp(-\gamma X)$, where $X$ is log consumption growth.
   0 and 2 can have an arbitrarily large **positive** Sharpe ratio while both the
   disaster probability and the standard deviation of $X$ become arbitrarily small.
   The risk-free gross return stays at one.
+* **A floor on consumption.** Keep the gross risk-free return $F$ fixed and
+  require $X\ge\ell$. A positive Sharpe ratio $S$ is attainable exactly when
+  $1+S^2 < F\beta\exp(-\gamma\ell)$, with no separate volatility constraint.
+  [See the sharp bound and what happens when the rate can vary](FLOOR.md).
 
 The [main theorem](AssetPricing/Thresholds.lean) constructs the second economy
 for every pair of positive thresholds. The [proof guide](PROOFS.md) gives
@@ -41,29 +45,46 @@ The payoff attains the Hansen–Jagannathan bound. The construction allows the
 severity of the disaster to grow. It places no fixed lower bound on consumption
 growth and makes no claim about the existence of a market-clearing equilibrium.
 
+## How much does a consumption floor change?
+
+Suppose consumption can fall by at most half. At $\beta=F=1$ and $\gamma=5$,
+the positive attainable Sharpe ratios form the open interval $(0,\sqrt{31})$.
+Every interior value can be attained by a nonnegative return in two states.
+No distribution attains the upper endpoint. Further limiting log growth
+volatility to 2% gives the additional upper bound $3.2$.
+
 ## When does the option bound hold?
 
 [Martin's SVIX bound](https://academic.oup.com/qje/article/132/1/367/2724543)
 uses put and call prices to bound the annualized expected excess return.
 We integrate over all nonnegative strikes and prove
 
-$
+$$
 R_f\,\mathrm{SVIX}^2\le\frac{E[R]-R_f}{\tau}
 \quad\Longleftrightarrow\quad
 \operatorname{Cov}(mR,R)\le0.
-$
+$$
 
 In the fixed disaster example the equity premium is positive, yet the one-year
 option forecast exceeds it by **exactly four basis points**. The asset pays
 zero in the disaster and the discount factor is one in normal times, so
 $mR=R$. The covariance on the right is therefore strictly positive.
 
-[Read the proof and the sign tests](SVIX.md).
+For finitely many strikes, price each interval at the endpoint farther
+from the forward. Twice the width-weighted sum is a lower bound for the
+one-period option term. After removing both tails, the remaining error
+is at most twice the largest strike spacing.
+
+[Read the replication proof, finite-strike estimates and sign tests](SVIX.md).
 
 ## What Lean checks
 
 | Result | Entry point |
 |---|---|
+| Sharp bound at fixed preferences, consumption floor and rate | [`ConsumptionFloor.attainable_iff`, `sharp_bound`](AssetPricing/ConsumptionFloor.lean) |
+| A volatility bound using the maximum slope of the pricing kernel | [`ConsumptionFloor.kernel_vol_le`](AssetPricing/FloorVolatility.lean) |
+| Unbounded ratios with a floor and arbitrarily small growth volatility when the rate can vary | [`ConsumptionFloor.exists_high_sharpe`](AssetPricing/FloatingRate.lean) |
+| Discretization error, tail price and a finite-quote lower bound | [`Martin.grid_error`, `grid_lower_bound`](AssetPricing/SVIXGrid.lean) |
 | Option replication, annualization and the necessary and sufficient sign condition | [`Martin.svix_lower_bound_iff`](AssetPricing/SVIX.lean) |
 | The four-basis-point gap | [`Disaster.svix_overstates_premium`](AssetPricing/SVIXExample.lean) |
 | Finite-state risk-neutral weights and the two bounds on the premium | [`FiniteEconomy.martin_hj_bounds`](AssetPricing/Martin.lean) |
@@ -87,6 +108,8 @@ lake build
 bash scripts/check_sources.sh
 lake env lean scripts/check_axioms.lean
 lake env lean scripts/check_svix.lean
+lake env lean scripts/check_grid.lean
+lake env lean scripts/check_floor.lean
 ```
 
 The [source check](scripts/check_sources.sh) scans the root and all submodules.

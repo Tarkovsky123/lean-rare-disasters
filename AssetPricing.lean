@@ -19,3 +19,11 @@ public import AssetPricing.OptionStrip
 public import AssetPricing.PremiumDecomposition
 public import AssetPricing.SVIX
 public import AssetPricing.SVIXExample
+public import AssetPricing.StrikeGrid
+public import AssetPricing.OptionTail
+public import AssetPricing.SVIXGrid
+public import AssetPricing.CappedKernel
+public import AssetPricing.SharpWitness
+public import AssetPricing.FloorVolatility
+public import AssetPricing.FloatingRate
+public import AssetPricing.ConsumptionFloor

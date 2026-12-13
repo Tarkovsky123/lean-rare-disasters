@@ -133,3 +133,34 @@ elab "#check_axioms " decl:ident : command => do
 #check_axioms AssetPricing.Disaster.priced_market
 #check_axioms AssetPricing.Disaster.discounted_covariance
 #check_axioms AssetPricing.Disaster.svix_overstates_premium
+
+-- General covariance and pricing bounds shared by the Gaussian and floor results.
+#check_axioms AssetPricing.abs_cov_le
+#check_axioms AssetPricing.sharpe_le_sdf_vol
+
+-- Finite-strike replication, mesh error and tail prices.
+#check_axioms AssetPricing.StrikeGrid.lowerSum_nonneg
+#check_axioms AssetPricing.StrikeGrid.hinge_error
+#check_axioms AssetPricing.Martin.tail_integrable
+#check_axioms AssetPricing.Martin.tail_le
+#check_axioms AssetPricing.Martin.tail_eq_zero
+#check_axioms AssetPricing.Martin.grid_replication
+#check_axioms AssetPricing.Martin.grid_payoff_error
+#check_axioms AssetPricing.Martin.grid_error
+#check_axioms AssetPricing.Martin.grid_lower_bound
+
+-- Fixed-rate sharpness, volatility bounds and the free-rate counterexample.
+#check_axioms AssetPricing.ConsumptionFloor.memLp_of_cap
+#check_axioms AssetPricing.ConsumptionFloor.sharpe_of_cap
+#check_axioms AssetPricing.ConsumptionFloor.exists_capped_pair
+#check_axioms AssetPricing.ConsumptionFloor.cap_bounds
+#check_axioms AssetPricing.ConsumptionFloor.kernel_lipschitz
+#check_axioms AssetPricing.ConsumptionFloor.kernel_vol_le
+#check_axioms AssetPricing.ConsumptionFloor.exists_high_sharpe
+#check_axioms AssetPricing.ConsumptionFloor.sharpe_of_floor
+#check_axioms AssetPricing.ConsumptionFloor.sharpe_le_growth_vol
+#check_axioms AssetPricing.ConsumptionFloor.growth_of_kernel
+#check_axioms AssetPricing.ConsumptionFloor.attainable_iff
+#check_axioms AssetPricing.ConsumptionFloor.positive_range
+#check_axioms AssetPricing.ConsumptionFloor.sharp_bound
+#check_axioms AssetPricing.ConsumptionFloor.half_consumption_iff

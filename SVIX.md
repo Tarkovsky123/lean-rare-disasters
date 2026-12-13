@@ -48,3 +48,49 @@ E[R]-R_f=\frac{31}{2532},\qquad R_f\,\mathrm{SVIX}^2-(E[R]-R_f)=\frac1{2500}.
 $$
 
 The [regression tests](scripts/check_svix.lean) also vary state prices while holding the two probabilities and payoffs fixed. They check both signs and equality over three different horizons, and verify replication at a zero payoff.
+
+## Finite strikes
+
+[Definition and bounds](AssetPricing/SVIXGrid.lean) · `gridPrice`, `grid_error`, `grid_lower_bound`
+
+Write $F=R_f$. Start at the forward and move outward on each side, using
+puts below $F$ and calls above it. Let the successive widths be $w_i$ and
+$v_j$, with partial sums $a_i$ and $b_j$. The lowest and highest strikes
+are $L=F-\sum_i w_i\ge0$ and $U=F+\sum_j v_j$. Price the portfolio at the
+farther endpoint of each interval:
+
+$$
+G=2\left(\sum_i w_i P(F-a_i)+\sum_j v_j C(F+b_j)\right).
+$$
+
+Suppose each width lies in $[0,h]$. The two grids may be irregular or
+empty. With the same pricing kernel for all quotes, define the tail price
+
+$$
+T=E[m((L-R)_+^2+(R-U)_+^2)].
+$$
+
+Lean verifies the following two statements. Only the final comparison to the
+expected excess return requires the negative correlation condition.
+
+$$
+0\le \tau F\,\mathrm{SVIX}^2-G-T\le 2h,
+\qquad
+0\le G/\tau\le F\,\mathrm{SVIX}^2\le (E[R]-F)/\tau .
+$$
+
+For one option and one interval, the error in twice the area is the
+**squared fall in payoff** between the two endpoints. This is at most
+$h$ times that fall. [Summing the drops](AssetPricing/StrikeGrid.lean)
+gives a statewise bound of $h(R+F)$, which costs exactly $2h$ by the two
+pricing equations. The annualized mesh bound is therefore $2h/\tau$.
+
+The [tail price](AssetPricing/OptionTail.lean) vanishes when the return
+lies in $[L,U]$ almost surely. A finite discounted third moment gives the
+separate estimate $T\le L^2/F+E[mR^3]/U$. No such moment is needed for the
+mesh bound. A finer grid over the same range need not reduce the tail price.
+
+This is a conservative portfolio of model-consistent quotes. The rule
+differs from the centered weights in [Martin's Appendix B](https://academic.oup.com/qje/article/132/1/367/2724543).
+It does not optimize over portfolios or model bid–ask spreads.
+[Finite-grid tests](scripts/check_grid.lean) check the pricing conventions.

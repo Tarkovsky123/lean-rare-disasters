@@ -5,8 +5,8 @@ Authors: AssetPricing contributors
 -/
 module
 
+public import AssetPricing.HansenJagannathan
 public import AssetPricing.Lognormal
-import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
@@ -25,19 +25,6 @@ open MeasureTheory ProbabilityTheory
 namespace AssetPricing
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
-
-/-- The L² inner product of two centered payoffs is their covariance. -/
-private theorem inner_centered_eq_covariance [IsFiniteMeasure P] {X Y : Ω → ℝ}
-    (hX : MemLp X 2 P) (hY : MemLp Y 2 P) :
-    inner ℝ ((hX.sub (memLp_const P[X])).toLp _) ((hY.sub (memLp_const P[Y])).toLp _) =
-      covariance X Y P := by
-  rw [L2.inner_def, covariance]
-  apply integral_congr_ae
-  filter_upwards [(hX.sub (memLp_const P[X])).coeFn_toLp,
-    (hY.sub (memLp_const P[Y])).coeFn_toLp] with ω hx hy
-  rw [Real.inner_apply, hx, hy]
-  rfl
-
 variable {X R : Ω → ℝ} {μ σ β γ Rf S : ℝ}
 
 /-- Invert the volatility formula without imposing a sign on risk aversion. -/
@@ -77,20 +64,7 @@ theorem gamma_lower_bound
     (Real.sqrt_pos.mp hvol).ne'
   apply gamma_lower_bound_of_vol hσ hS
   rw [← lognormal_sdf_vol_ratio hX hβ γ]
-  -- Use the two centered L² vectors for this specific CRRA kernel and return.
-  let m := crraSDF β γ X
-  have hmean := integral_crraSDF_pos hX hβ γ
-  change 0 < P[m] at hmean
-  change P[m * R] = 1 at hprice
-  change P[m] * Rf = 1 at hf
-  refine hSharpe.trans ?_
-  change |P[R] - Rf| / Real.sqrt (variance R P) ≤ Real.sqrt (variance m P) / P[m]
-  rw [div_le_div_iff₀ hvol hmean, mul_comm, ← abs_of_pos hmean, ← abs_mul, mul_sub, hf,
-    abs_sub_comm, ← hprice, ← covariance_eq_sub hm hR, ← inner_centered_eq_covariance hm hR]
-  refine (abs_real_inner_le_norm _ _).trans_eq ?_
-  rw [norm_eq_sqrt_real_inner, norm_eq_sqrt_real_inner,
-    inner_centered_eq_covariance hm hm, inner_centered_eq_covariance hR hR,
-    covariance_self hm.aemeasurable, covariance_self hR.aemeasurable]
+  exact hSharpe.trans (sharpe_le_sdf_vol hm hR hprice hf (integral_crraSDF_pos hX hβ γ) hvol)
 
 /-- A rational certificate for the strict threshold, using a fourth power below 1.16. -/
 theorem nineteen_lt_gamma_bound (hσ : 0 < σ) (hσ' : σ ≤ 0.02) (hS : 0.4 ≤ S) :
