@@ -23,3 +23,5 @@ jobs:
           build: "true"
       - name: Audit all library declarations and print theorem axioms
         run: lake env lean scripts/check_axioms.lean
+      - name: Test both signs of the SVIX gap and its annualization
+        run: lake env lean scripts/check_svix.lean

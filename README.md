@@ -41,10 +41,32 @@ The payoff attains the Hansen–Jagannathan bound. The construction allows the
 severity of the disaster to grow. It places no fixed lower bound on consumption
 growth and makes no claim about the existence of a market-clearing equilibrium.
 
+## When does the option bound hold?
+
+[Martin's SVIX bound](https://academic.oup.com/qje/article/132/1/367/2724543)
+uses put and call prices to bound the annualized expected excess return.
+We integrate over all nonnegative strikes and prove
+
+$
+R_f\,\mathrm{SVIX}^2\le\frac{E[R]-R_f}{\tau}
+\quad\Longleftrightarrow\quad
+\operatorname{Cov}(mR,R)\le0.
+$
+
+In the fixed disaster example the equity premium is positive, yet the one-year
+option forecast exceeds it by **exactly four basis points**. The asset pays
+zero in the disaster and the discount factor is one in normal times, so
+$mR=R$. The covariance on the right is therefore strictly positive.
+
+[Read the proof and the sign tests](SVIX.md).
+
 ## What Lean checks
 
 | Result | Entry point |
 |---|---|
+| Option replication, annualization and the necessary and sufficient sign condition | [`Martin.svix_lower_bound_iff`](AssetPricing/SVIX.lean) |
+| The four-basis-point gap | [`Disaster.svix_overstates_premium`](AssetPricing/SVIXExample.lean) |
+| Finite-state risk-neutral weights and the two bounds on the premium | [`FiniteEconomy.martin_hj_bounds`](AssetPricing/Martin.lean) |
 | Arbitrary thresholds, both prices, strict violation of the Gaussian bound and equality in the SDF bound | [`RareDisaster.exists_rare_disaster`](AssetPricing/Thresholds.lean) |
 | A separate example with risk aversion 5, disaster probability $1/2501$ and absolute Sharpe ratio $1550/2532$ | [`Disaster.disaster_counterexample`, `Disaster.sharpe_eq`, `Disaster.not_gaussian`](AssetPricing/Disaster.lean) |
 | The Gaussian lower bound and the strict numerical certificate $\lvert\gamma\rvert>19$ | [`gamma_lower_bound`, `equity_premium_puzzle`](AssetPricing/EquityPremium.lean) |
@@ -64,6 +86,7 @@ lake exe cache get
 lake build
 bash scripts/check_sources.sh
 lake env lean scripts/check_axioms.lean
+lake env lean scripts/check_svix.lean
 ```
 
 The [source check](scripts/check_sources.sh) scans the root and all submodules.

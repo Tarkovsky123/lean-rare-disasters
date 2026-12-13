@@ -86,3 +86,50 @@ elab "#check_axioms " decl:ident : command => do
 #check_axioms AssetPricing.RareDisaster.growth_vol_lt
 #check_axioms AssetPricing.RareDisaster.sharpe_gt
 #check_axioms AssetPricing.RareDisaster.exists_rare_disaster
+
+-- Finite-state support for the two premium bounds.
+#check_axioms AssetPricing.FiniteEconomy.E_const
+#check_axioms AssetPricing.FiniteEconomy.E_add
+#check_axioms AssetPricing.FiniteEconomy.E_sub
+#check_axioms AssetPricing.FiniteEconomy.E_const_mul
+#check_axioms AssetPricing.FiniteEconomy.E_mul_const
+#check_axioms AssetPricing.FiniteEconomy.E_nonneg
+#check_axioms AssetPricing.FiniteEconomy.cov_comm
+#check_axioms AssetPricing.FiniteEconomy.cov_eq_centered
+#check_axioms AssetPricing.FiniteEconomy.variance_eq_centered_sq
+#check_axioms AssetPricing.FiniteEconomy.variance_nonneg
+#check_axioms AssetPricing.FiniteEconomy.stdDev_nonneg
+#check_axioms AssetPricing.FiniteEconomy.stdDev_sq
+#check_axioms AssetPricing.FiniteEconomy.risk_premium
+#check_axioms AssetPricing.FiniteEconomy.abs_cov_le
+#check_axioms AssetPricing.FiniteEconomy.hj_bound
+
+-- Option replication, the Martin bound, its sign condition and a counterexample.
+#check_axioms AssetPricing.FiniteEconomy.cov_nonpos_of_antivary
+#check_axioms AssetPricing.FiniteEconomy.cov_mul_return_nonpos_of_power
+#check_axioms AssetPricing.FiniteEconomy.cov_mul_return_eq_zero_of_log
+#check_axioms AssetPricing.FiniteEconomy.rnWeight_nonneg
+#check_axioms AssetPricing.FiniteEconomy.sum_rnWeight
+#check_axioms AssetPricing.FiniteEconomy.sum_rnWeight_mul
+#check_axioms AssetPricing.FiniteEconomy.rnWeight_return
+#check_axioms AssetPricing.FiniteEconomy.rnVariance_nonneg
+#check_axioms AssetPricing.FiniteEconomy.rnVariance_div
+#check_axioms AssetPricing.FiniteEconomy.martin_identity
+#check_axioms AssetPricing.FiniteEconomy.martin_lower_bound
+#check_axioms AssetPricing.FiniteEconomy.martin_hj_bounds
+#check_axioms AssetPricing.FiniteEconomy.martin_bound_of_power
+#check_axioms AssetPricing.FiniteEconomy.martin_eq_of_log
+#check_axioms AssetPricing.OptionStrip.put_integrable
+#check_axioms AssetPricing.OptionStrip.call_integrable
+#check_axioms AssetPricing.OptionStrip.replicate
+#check_axioms AssetPricing.Martin.discounted_square
+#check_axioms AssetPricing.Martin.covariance_discounted
+#check_axioms AssetPricing.Martin.premium_decomposition
+#check_axioms AssetPricing.Martin.strip_replication
+#check_axioms AssetPricing.Martin.svix_replication
+#check_axioms AssetPricing.Martin.svix_premium_identity
+#check_axioms AssetPricing.Martin.svix_lower_bound_iff
+#check_axioms AssetPricing.Martin.svix_lower_bound
+#check_axioms AssetPricing.Disaster.priced_market
+#check_axioms AssetPricing.Disaster.discounted_covariance
+#check_axioms AssetPricing.Disaster.svix_overstates_premium
