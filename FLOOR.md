@@ -73,8 +73,8 @@ $$
 
 For example, take $\ell=-\log 2$, $\beta=F=1$ and $\gamma=5$. Then $B=32$.
 The floor alone gives the open interval $(0,\sqrt{31})$ for positive ratios.
-Adding $\sigma(X)\le0.02$ gives $\lvert S\rvert\le3.2$. This last estimate
-does not assert optimality. The rate here differs from $2501/2532$ in the
+Adding $\sigma(X)\le0.02$ gives $\lvert S\rvert\le3.2$. The [joint optimization theorem](JOINT.md)
+sharpens this estimate to a maximum strictly between $0.8885$ and $0.8887$. The rate here differs from $2501/2532$ in the
 [numerical disaster example](PROOFS.md).
 
 [`kernel_vol_le`](AssetPricing/FloorVolatility.lean) ·

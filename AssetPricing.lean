@@ -27,3 +27,9 @@ public import AssetPricing.SharpWitness
 public import AssetPricing.FloorVolatility
 public import AssetPricing.FloatingRate
 public import AssetPricing.ConsumptionFloor
+public import AssetPricing.LogSecant
+public import AssetPricing.KernelFrontier
+public import AssetPricing.FrontierRoot
+public import AssetPricing.FrontierWitness
+public import AssetPricing.JointBound
+public import AssetPricing.FrontierExample

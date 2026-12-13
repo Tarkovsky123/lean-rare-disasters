@@ -164,3 +164,25 @@ elab "#check_axioms " decl:ident : command => do
 #check_axioms AssetPricing.ConsumptionFloor.positive_range
 #check_axioms AssetPricing.ConsumptionFloor.sharp_bound
 #check_axioms AssetPricing.ConsumptionFloor.half_consumption_iff
+
+-- The exact joint bound with a consumption floor and a volatility budget.
+#check_axioms AssetPricing.JointBound.exists_log_minorant
+#check_axioms AssetPricing.JointBound.covariance_certificate
+#check_axioms AssetPricing.JointBound.kernel_vol_bound
+#check_axioms AssetPricing.JointBound.sharpe_le_of_minorant
+#check_axioms AssetPricing.JointBound.logSlope_pos
+#check_axioms AssetPricing.JointBound.frontier_pos
+#check_axioms AssetPricing.JointBound.frontier_strictAnti
+#check_axioms AssetPricing.JointBound.existsUnique_root
+#check_axioms AssetPricing.JointBound.exists_witness
+#check_axioms AssetPricing.JointBound.joint_upper
+#check_axioms AssetPricing.JointBound.one_le_normalized_cap
+#check_axioms AssetPricing.JointBound.unit_cap_forces_floor
+#check_axioms AssetPricing.JointBound.boundary_premium
+#check_axioms AssetPricing.JointBound.no_ratios_of_unit_cap
+#check_axioms AssetPricing.JointBound.zero_mem_ratios
+#check_axioms AssetPricing.JointBound.boundary_maximum
+#check_axioms AssetPricing.JointBound.frontier_isGreatest
+#check_axioms AssetPricing.JointBound.sharp_joint_bound
+#check_axioms AssetPricing.JointBound.numerical_frontier
+#check_axioms AssetPricing.JointBound.half_consumption_maximum

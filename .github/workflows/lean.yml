@@ -29,3 +29,5 @@ jobs:
         run: lake env lean scripts/check_grid.lean
       - name: Check attainable Sharpe ratios and boundary cases
         run: lake env lean scripts/check_floor.lean
+      - name: Test the joint maximum and its feasibility conditions
+        run: lake env lean scripts/check_joint.lean

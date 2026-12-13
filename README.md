@@ -51,7 +51,20 @@ Suppose consumption can fall by at most half. At $\beta=F=1$ and $\gamma=5$,
 the positive attainable Sharpe ratios form the open interval $(0,\sqrt{31})$.
 Every interior value can be attained by a nonnegative return in two states.
 No distribution attains the upper endpoint. Further limiting log growth
-volatility to 2% gives the additional upper bound $3.2$.
+volatility to 2% makes the maximum attainable. Its value is **strictly
+between 0.8885 and 0.8887**. The same two-state economy maximizes the ratio
+whether log growth volatility is capped at 2% or fixed at exactly 2%.
+
+More generally, fix positive preferences and a gross risk-free rate $F$.
+Set $D=F\beta\exp(-\gamma\ell)>1$ for log growth floor $\ell$.
+For a positive volatility budget $\varepsilon$, solve for $0<a<1$:
+
+$$
+\sqrt{(D-1)(1-a)}\,\frac{\log D-\log a}{D-a}=\gamma\varepsilon .
+$$
+
+The maximum is $\sqrt{(D-1)(1-a)}$. Mean log growth is free in this result.
+[Read the proof, boundary cases and numerical certificate](JOINT.md).
 
 ## When does the option bound hold?
 
@@ -81,6 +94,9 @@ is at most twice the largest strike spacing.
 
 | Result | Entry point |
 |---|---|
+| Joint optimum for a consumption floor and a volatility budget | [`JointBound.sharp_joint_bound`](AssetPricing/JointBound.lean) |
+| Two-state economy with nonnegative payoffs at the maximum | [`JointBound.exists_witness`](AssetPricing/FrontierWitness.lean) |
+| Certified interval for the 50% floor and 2% volatility example | [`JointBound.half_consumption_maximum`](AssetPricing/FrontierExample.lean) |
 | Sharp bound at fixed preferences, consumption floor and rate | [`ConsumptionFloor.attainable_iff`, `sharp_bound`](AssetPricing/ConsumptionFloor.lean) |
 | A volatility bound using the maximum slope of the pricing kernel | [`ConsumptionFloor.kernel_vol_le`](AssetPricing/FloorVolatility.lean) |
 | Unbounded ratios with a floor and arbitrarily small growth volatility when the rate can vary | [`ConsumptionFloor.exists_high_sharpe`](AssetPricing/FloatingRate.lean) |
@@ -110,6 +126,7 @@ lake env lean scripts/check_axioms.lean
 lake env lean scripts/check_svix.lean
 lake env lean scripts/check_grid.lean
 lake env lean scripts/check_floor.lean
+lake env lean scripts/check_joint.lean
 ```
 
 The [source check](scripts/check_sources.sh) scans the root and all submodules.
